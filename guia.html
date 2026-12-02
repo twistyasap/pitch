@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study Guide</title>
+<link rel="icon" type="image/png" href="fortnite-logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@500&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #0B0B0F;
+  --card: #15151C;
+  --card2: #1C1C25;
+  --text: #F4F4F0;
+  --muted: #9A9AA6;
+  --line: #2A2A34;
+  --lime: #D7FF3A;
+  --red: #FF5A4E;
+  --sky: #5AC8FF;
+  --amber: #FFB547;
+  --title: 'Space Grotesk', 'Segoe UI', Arial, sans-serif;
+  --mono: 'JetBrains Mono', Consolas, monospace;
+  --body: 'Inter', 'Segoe UI', Arial, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body { background: var(--bg); color: var(--text); font-family: var(--body); font-size: 17px; line-height: 1.6; }
+a { color: inherit; }
+.wrap { max-width: 920px; margin: 0 auto; padding: 0 16px; }
+
+/* top bar */
+.top { position: sticky; top: 0; z-index: 10; background: rgba(11, 11, 15, .92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px; }
+.back { font-family: var(--mono); font-size: 13px; text-decoration: none; color: var(--muted); }
+.back:hover { color: var(--lime); }
+.jump { display: flex; gap: 6px; flex-wrap: wrap; list-style: none; }
+.jump a { font-family: var(--mono); font-size: 12px; text-decoration: none; padding: 6px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); }
+.jump a:hover { border-color: var(--lime); color: var(--lime); }
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
+
+/* hero */
+.hero { padding: 56px 0 28px; }
+.eyebrow { font-family: var(--mono); font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--lime); }
+h1 { font-family: var(--title); font-weight: 700; font-size: clamp(40px, 7vw, 72px); line-height: 1; letter-spacing: -.03em; margin: 12px 0 14px; }
+.hero p { color: var(--muted); font-size: 18px; max-width: 36em; }
+h2 { font-family: var(--title); font-weight: 700; font-size: clamp(28px, 4vw, 40px); letter-spacing: -.02em; line-height: 1.1; margin-bottom: 8px; }
+.intro { color: var(--muted); margin-bottom: 20px; }
+section.block { padding: 40px 0; border-top: 1px solid var(--line); }
+
+/* timer */
+.timer { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px; margin-top: 8px; }
+.timer .row { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.clock { font-family: var(--title); font-weight: 700; font-size: clamp(56px, 10vw, 88px); line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.btns { display: flex; gap: 8px; }
+.btn { font-family: var(--mono); font-size: 14px; padding: 10px 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--card2); color: var(--text); cursor: pointer; }
+.btn:hover { border-color: var(--lime); }
+.btn.main { background: var(--lime); color: var(--bg); border-color: var(--lime); font-weight: 500; }
+.track { position: relative; height: 14px; background: var(--card2); border-radius: 999px; margin-top: 20px; overflow: hidden; }
+.zone { position: absolute; top: 0; bottom: 0; left: 62.5%; width: 25%; background: rgba(215, 255, 58, .18); border-left: 2px solid var(--lime); border-right: 2px solid var(--lime); }
+.fill { position: absolute; top: 0; bottom: 0; left: 0; width: 0; background: var(--muted); border-radius: 999px; transition: width .25s linear, background .3s; }
+.ticks { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 12px; color: var(--muted); margin-top: 6px; }
+.status { margin-top: 12px; font-weight: 600; }
+
+/* practice toggle */
+.toggle { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 18px; cursor: pointer; font-weight: 600; user-select: none; }
+.toggle input { width: 20px; height: 20px; accent-color: var(--lime); }
+.toggle small { font-weight: 400; color: var(--muted); }
+
+/* script cards */
+.slides { display: grid; gap: 14px; }
+.sc { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; }
+.sc header { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.n { font-family: var(--title); font-weight: 700; font-size: 22px; color: var(--lime); min-width: 1.6em; }
+.st { font-family: var(--title); font-weight: 700; font-size: 20px; }
+.chip { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+.chip.part { border-color: var(--lime); color: var(--lime); }
+.time { margin-left: auto; font-family: var(--mono); font-size: 13px; color: var(--muted); }
+.en { font-size: 20px; line-height: 1.65; }
+.en b { color: var(--lime); font-weight: 600; }
+.en .fill-in { color: var(--amber); font-weight: 600; }
+details.es { margin-top: 12px; }
+details.es summary { cursor: pointer; font-family: var(--mono); font-size: 13px; color: var(--muted); }
+details.es p { margin-top: 8px; color: var(--muted); font-size: 16px; }
+.practice .en { color: transparent; text-shadow: 0 0 10px rgba(244, 244, 240, .35); }
+.practice .en b, .practice .en .fill-in { color: var(--lime); text-shadow: none; }
+
+/* flashcards */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
+.flash { perspective: 800px; background: none; border: 0; padding: 0; cursor: pointer; text-align: center; color: var(--text); font: inherit; height: 130px; }
+.flash .in { position: relative; display: block; width: 100%; height: 100%; transition: transform .5s; transform-style: preserve-3d; }
+.flash.on .in { transform: rotateY(180deg); }
+.flash .f, .flash .b { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  border-radius: 14px; border: 1px solid var(--line); backface-visibility: hidden; padding: 12px; }
+.flash .f { background: var(--card); font-family: var(--title); font-weight: 700; font-size: 22px; }
+.flash .f small { font-family: var(--mono); font-size: 11px; font-weight: 500; color: var(--muted); letter-spacing: .08em; }
+.flash .b { background: var(--card2); border-color: var(--lime); transform: rotateY(180deg); }
+.flash .b strong { font-size: 17px; }
+.flash .b em { font-style: normal; font-family: var(--mono); font-size: 14px; color: var(--lime); }
+
+/* Q&A */
+.qa { display: grid; gap: 10px; }
+.qa details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; }
+.qa summary { cursor: pointer; font-family: var(--title); font-weight: 700; font-size: 19px; }
+.qa summary small { display: block; font-family: var(--body); font-weight: 400; font-size: 14px; color: var(--muted); }
+.qa details p { margin-top: 10px; font-size: 18px; }
+.qa details p.es-line { margin-top: 4px; font-size: 15px; color: var(--muted); }
+
+/* phrases */
+.phrases { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ph { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; }
+.ph b { display: block; font-size: 18px; }
+.ph span { color: var(--muted); font-size: 15px; }
+
+/* checklist */
+.check { list-style: none; display: grid; gap: 8px; }
+.check label { display: flex; gap: 12px; align-items: flex-start; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; cursor: pointer; }
+.check input { width: 20px; height: 20px; margin-top: 3px; accent-color: var(--lime); flex: none; }
+.check input:checked + span { color: var(--muted); text-decoration: line-through; }
+.check small { display: block; color: var(--muted); font-size: 14px; }
+
+footer { padding: 32px 0 48px; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 13px; color: var(--muted); }
+
+@media (max-width: 640px) {
+  .phrases { grid-template-columns: 1fr; }
+  .time { margin-left: 0; }
+  .en { font-size: 18px; }
+}
+@media print {
+  body { background: #fff; color: #000; }
+  .top, .timer, .toggle, #vocab, footer { display: none; }
+  .sc, .qa details, .ph, .check label { background: #fff; border-color: #ccc; break-inside: avoid; }
+  .en b, .n, .chip.part { color: #000; }
+  .practice .en { color: #000; text-shadow: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="back" href="index.html">← Volver a la presentación</a>
+    <ul class="jump">
+      <li><a href="#timer">Cronómetro</a></li>
+      <li><a href="#script">Guion</a></li>
+      <li><a href="#vocab">Vocabulario</a></li>
+      <li><a href="#qa">Preguntas</a></li>
+      <li><a href="#check">Checklist</a></li>
+    </ul>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Encontraste el easter egg 🥚</p>
+    <h1>Study Guide</h1>
+    <p>Examen oral final · ESP1513 · Meta: <b>5 a 7 minutos</b> · 10 diapositivas. El guion dura unos 5 min 15 seg hablando lento. Con las preguntas quedas dentro del tiempo.</p>
+  </section>
+
+  <!-- timer -->
+  <section class="block" id="timer">
+    <h2>Cronómetro de práctica</h2>
+    <p class="intro">Practica en voz alta con la presentación abierta. La zona verde es de 5 a 7 minutos.</p>
+    <div class="timer">
+      <div class="row">
+        <div class="clock" id="clock">0:00</div>
+        <div class="btns">
+          <button class="btn main" type="button" id="startBtn">Iniciar</button>
+          <button class="btn" type="button" id="resetBtn">Reiniciar</button>
+        </div>
+      </div>
+      <div class="track" aria-hidden="true"><div class="zone"></div><div class="fill" id="fill"></div></div>
+      <div class="ticks" aria-hidden="true"><span>0</span><span>2</span><span>4</span><span>5</span><span>7</span><span>8 min</span></div>
+      <p class="status" id="status" aria-live="polite">Listo para practicar.</p>
+    </div>
+  </section>
+
+  <!-- script -->
+  <section class="block" id="script">
+    <h2>El guion, diapositiva por diapositiva</h2>
+    <p class="intro">Las palabras en <b style="color:var(--lime)">verde</b> son las clave. Lo que está en <b style="color:var(--amber)">[naranjo]</b> debes completarlo con tus datos reales.</p>
+    <label class="toggle"><input type="checkbox" id="practice"> Modo memoria <small>(oculta el texto y deja solo las palabras clave)</small></label>
+
+    <div class="slides" id="slides">
+
+      <article class="sc">
+        <header><span class="n">1</span><span class="st">Portada</span><span class="chip part">Greetings</span><span class="time">~20 s</span></header>
+        <p class="en">Good morning, everyone. Thank you for being here. My name is <b>Matías Moya</b>, and I am a <b>Data Science student</b> at Duoc UC. I like video games and I like numbers, so this project mixes both. Today I will present: <b>Fortnite Players Stats</b>.</p>
+        <details class="es"><summary>Ver en español</summary><p>Buenos días a todos. Gracias por estar aquí. Me llamo Matías Moya y soy estudiante de Ciencia de Datos en Duoc UC. Me gustan los videojuegos y los números, así que este proyecto mezcla ambos. Hoy les presentaré: Fortnite Players Stats.</p></details>
+      </article>
+
+      <article class="sc">
+        <header><span class="n">2</span><span class="st">Today (agenda)</span><span class="chip part">Introduction</span><span class="time">~40 s</span></header>
+        <p class="en">This is my <b>agenda</b>. I will talk about the project, the context, how I did it, my advice, and the next steps. My main question is: <b>can the numbers of a game tell us when a player is going to stop playing?</b> In the game industry, this problem is called <b>churn</b>. Churn means players who stop using a product.</p>
+        <details class="es"><summary>Ver en español</summary><p>Esta es mi agenda. Hablaré del proyecto, el contexto, cómo lo hice, mis consejos y los próximos pasos. Mi pregunta principal es: ¿pueden los números de un juego decirnos cuándo un jugador va a dejar de jugar? En la industria de los juegos, este problema se llama "churn". Churn significa jugadores que dejan de usar un producto.</p></details>
+      </article>
+
+      <article class="sc">
+        <header><span class="n">3</span><span class="st">Numbers that warn us</span><span class="chip">Main body</span><span class="time">~35 s</span></header>
+        <p class="en">Look at this <b>chart</b>. It is an example of <b>one player</b>. Every week, the player plays less. In week four, there is a <b>warning sign</b>. In week eight, the player <b>leaves</b>. My goal is to find this warning sign <b>early</b>.</p>
+        <details class="es"><summary>Ver en español</summary><p>Miren este gráfico. Es un ejemplo de un jugador. Cada semana juega menos. En la semana cuatro hay una señal de alerta. En la semana ocho, el jugador se va. Mi objetivo es encontrar esta señal de alerta a tiempo.</p></details>
+      </article>
+
+      <article class="sc">
+        <header><span class="n">4</span><span class="st">Players leave in silence</span><span class="chip">Main body</span><span class="time">~30 s</span></header>
+        <p class="en">Fortnite is one of the <b>most popular</b> online games in the world. But every day, some players stop playing, and they <b>don't say goodbye</b>. The company usually notices <b>too late</b>. And fewer players means <b>less money</b>.</p>
+        <details class="es"><summary>Ver en español</summary><p>Fortnite es uno de los juegos en línea más populares del mundo. Pero cada día algunos jugadores dejan de jugar y no se despiden. La empresa normalmente se da cuenta demasiado tarde. Y menos jugadores significa menos dinero.</p></details>
+      </article>
+
+      <article class="sc">
+        <header><span class="n">5</span><span class="st">3 steps</span><span class="chip">Main body</span><span class="time">~50 s</span></header>
+        <p class="en">I did this in <b>three steps</b>. One: <b>collect</b>. I collected public stats from <b>1,435 real players</b>. This is my <b>data set</b>. Two: <b>look</b>. I studied three numbers: <b>minutes played, matches, and wins</b>. Three: <b>group</b>. I used <b>machine learning</b>: the computer finds <b>patterns</b> in the data by itself. I used a technique called <b>clustering</b>, which puts similar players together. I did it with <span class="fill-in">[Python]</span>.</p>
+        <details class="es"><summary>Ver en español</summary><p>Lo hice en tres pasos. Uno: recolectar. Reuní estadísticas públicas de 1.435 jugadores reales; este es mi conjunto de datos. Dos: mirar. Estudié tres números: minutos jugados, partidas y victorias. Tres: agrupar. Usé machine learning: el computador encuentra patrones en los datos por sí solo. Usé una técnica llamada clustering, que junta a los jugadores parecidos. Lo hice con [Python].</p></details>
+      </article>
+
+      <article class="sc">
+        <header><span class="n">6</span><span class="st">3 groups</span><span class="chip">Main body</span><span class="time">~25 s</span></header>
+        <p class="en">The computer found <b>three groups</b>: <b>low-activity</b> players, <b>top</b> players, and <b>similar</b> players. The low-activity group is the most important, because these players <b>may leave soon</b>.</p>
+        <details class="es"><summary>Ver en español</summary><p>El computador encontró tres grupos: jugadores de baja actividad, los mejores jugadores y jugadores parecidos. El grupo de baja actividad es el más importante, porque estos jugadores podrían irse pronto.</p></details>
+      </article>
+
+      <article class="sc">
+        <header><span class="n">7</span><span class="st">Act early</span><span class="chip">Main body</span><span class="time">~30 s</span></header>
+        <p class="en">So, my <b>advice</b> for the company: One, <b>bring players back</b> with new content and special events. Two, <b>reward the best</b> players with competitions. Three, <b>check the numbers</b> every week.</p>
+        <details class="es"><summary>Ver en español</summary><p>Entonces, mi consejo para la empresa: uno, traer de vuelta a los jugadores con contenido nuevo y eventos especiales. Dos, premiar a los mejores jugadores con competencias. Tres, revisar los números cada semana.</p></details>
+      </article>
+
+      <article class="sc">
+        <header><span class="n">8</span><span class="st">Is it possible? Yes.</span><span class="chip">Main body</span><span class="time">~45 s</span></header>
+        <p class="en">Is this project possible? <b>Yes.</b> The <b>data already exists</b>, the <b>tools are free</b>, and the <b>cost is low</b>: we don't need new machines. For the <b>beta test</b>: first, we <b>test</b> it with a small group of players for <span class="fill-in">[one month]</span>. Then, we <b>compare</b>: do they stay longer? If the answer is yes, we <b>launch</b> it for all players.</p>
+        <details class="es"><summary>Ver en español</summary><p>¿Es posible este proyecto? Sí. Los datos ya existen, las herramientas son gratis y el costo es bajo: no necesitamos máquinas nuevas. Para la prueba beta: primero lo probamos con un grupo pequeño de jugadores durante [un mes]. Luego comparamos: ¿se quedan más tiempo? Si la respuesta es sí, lo lanzamos para todos los jugadores.</p></details>
+      </article>
+
+      <article class="sc">
+        <header><span class="n">9</span><span class="st">Read them early</span><span class="chip part">Conclusion</span><span class="time">~25 s</span></header>
+        <p class="en"><b>To sum up</b>: players leave in silence, but <b>the numbers talk</b>. My main message is this: <b>the numbers are already there. The company only needs to read them early.</b></p>
+        <details class="es"><summary>Ver en español</summary><p>En resumen: los jugadores se van en silencio, pero los números hablan. Mi mensaje principal es este: los números ya están ahí. La empresa solo necesita leerlos a tiempo.</p></details>
+      </article>
+
+      <article class="sc">
+        <header><span class="n">10</span><span class="st">Thank you</span><span class="chip part">Thanks &amp; Q&amp;A</span><span class="time">~15 s</span></header>
+        <p class="en"><b>Thank you very much</b> for your attention. <b>Are there any questions?</b></p>
+        <details class="es"><summary>Ver en español</summary><p>Muchas gracias por su atención. ¿Hay alguna pregunta?</p></details>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- vocab -->
+  <section class="block" id="vocab">
+    <h2>Vocabulario técnico</h2>
+    <p class="intro">Toca una tarjeta para ver qué significa y cómo se pronuncia.</p>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <!-- Q&A -->
+  <section class="block" id="qa">
+    <h2>Preguntas probables del comité</h2>
+    <p class="intro">Intenta responder en voz alta antes de abrir la respuesta.</p>
+    <div class="qa">
+      <details><summary>Why did you choose Fortnite?<small>¿Por qué elegiste Fortnite?</small></summary>
+        <p>Because it is very popular, and the player stats are public. Also, I like the game.</p>
+        <p class="es-line">Porque es muy popular y las estadísticas son públicas. Además, me gusta el juego.</p></details>
+      <details><summary>Where did you get the data?<small>¿De dónde sacaste los datos?</small></summary>
+        <p>From public player statistics on <span style="color:var(--amber)">[nombre de la página o fuente]</span>.</p>
+        <p class="es-line">De estadísticas públicas de jugadores en [la fuente].</p></details>
+      <details><summary>What is the main limitation?<small>¿Cuál es la principal limitación?</small></summary>
+        <p>I only used three numbers. In the future, I want to add more data, for example the time of day when people play.</p>
+        <p class="es-line">Solo usé tres números. En el futuro quiero agregar más datos, por ejemplo la hora del día en que juegan.</p></details>
+      <details><summary>Can this work for other games?<small>¿Sirve para otros juegos?</small></summary>
+        <p>Yes. Every online game has these numbers, so the same idea can work.</p>
+        <p class="es-line">Sí. Todos los juegos en línea tienen estos números, así que la misma idea funciona.</p></details>
+      <details><summary>How much does it cost?<small>¿Cuánto cuesta?</small></summary>
+        <p>Very little. The tools are free. The main cost is the time of a data analyst.</p>
+        <p class="es-line">Muy poco. Las herramientas son gratis. El costo principal es el tiempo de un analista de datos.</p></details>
+      <details><summary>What was the most difficult part?<small>¿Qué fue lo más difícil?</small></summary>
+        <p><span style="color:var(--amber)">[Ej.: cleaning the data / choosing the number of groups]</span>. It took me a lot of time, but I learned a lot.</p>
+        <p class="es-line">[Ej.: limpiar los datos / elegir el número de grupos]. Me tomó mucho tiempo, pero aprendí mucho.</p></details>
+    </div>
+  </section>
+
+  <!-- phrases -->
+  <section class="block" id="phrases">
+    <h2>Frases de emergencia</h2>
+    <p class="intro">Si te pones nervioso o no entiendes una pregunta.</p>
+    <div class="phrases">
+      <div class="ph"><b>Sorry, could you repeat the question, please?</b><span>Perdón, ¿puede repetir la pregunta?</span></div>
+      <div class="ph"><b>That's a good question.</b><span>Buena pregunta (y te da tiempo para pensar).</span></div>
+      <div class="ph"><b>I'm not 100% sure, but I think…</b><span>No estoy 100% seguro, pero creo que…</span></div>
+      <div class="ph"><b>Let me explain it in a different way.</b><span>Déjeme explicarlo de otra forma.</span></div>
+    </div>
+  </section>
+
+  <!-- checklist -->
+  <section class="block" id="check">
+    <h2>Antes del examen</h2>
+    <p class="intro">Se guarda en este navegador.</p>
+    <ul class="check" id="checklist">
+      <li><label><input type="checkbox" data-k="c1"><span>Completar lo que está en [naranjo]: herramienta, fuente de datos, duración de la beta, parte más difícil</span></label></li>
+      <li><label><input type="checkbox" data-k="c2"><span>Confirmar que "clustering" y "3 groups" coinciden con mis resultados reales<small>La pauta evalúa información exacta.</small></span></label></li>
+      <li><label><input type="checkbox" data-k="c3"><span>Practicar 3 veces en voz alta con el cronómetro (5 a 7 min)</span></label></li>
+      <li><label><input type="checkbox" data-k="c4"><span>Practicar 1 vez con el modo memoria activado</span></label></li>
+      <li><label><input type="checkbox" data-k="c5"><span>Probar la presentación en el PC de la sala: F = pantalla completa, → = siguiente</span></label></li>
+      <li><label><input type="checkbox" data-k="c6"><span>Guardar el logo como fortnite-logo.png en la carpeta (opcional)</span></label></li>
+      <li><label><input type="checkbox" data-k="c7"><span>Ropa formal el día del examen</span></label></li>
+      <li><label><input type="checkbox" data-k="c8"><span>Hacerle una pregunta a un compañero, otro día<small>Ej.: "How did you test your idea?" · "What was the most difficult part?" · "How much will your project cost?"</small></span></label></li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">Matías Moya · Data Science · Duoc UC · Integrated English Practice 2026</div>
+</footer>
+
+<script>
+(function () {
+  function store(get, k, v) {
+    try { return get ? localStorage.getItem(k) : localStorage.setItem(k, v); } catch (e) { return null; }
+  }
+
+  /* ---------- timer ---------- */
+  var clock = document.getElementById('clock'), fill = document.getElementById('fill'), status = document.getElementById('status');
+  var startBtn = document.getElementById('startBtn'), resetBtn = document.getElementById('resetBtn');
+  var running = false, startAt = 0, elapsed = 0, tick = null, MAX = 480; // 8 min scale
+
+  function fmt(s) { var m = Math.floor(s / 60), r = Math.floor(s % 60); return m + ':' + (r < 10 ? '0' : '') + r; }
+  function draw() {
+    var s = elapsed / 1000;
+    clock.textContent = fmt(s);
+    fill.style.width = Math.min(100, s / MAX * 100) + '%';
+    var color, msg;
+    if (s < 300) { color = 'var(--muted)'; msg = s === 0 ? 'Listo para practicar.' : 'Aún no llegas a 5 minutos.'; }
+    else if (s <= 420) { color = 'var(--lime)'; msg = '¡En rango! Entre 5 y 7 minutos.'; }
+    else { color = 'var(--red)'; msg = 'Te pasaste de 7 minutos: acorta un poco.'; }
+    fill.style.background = color; status.textContent = msg; status.style.color = color;
+  }
+  startBtn.addEventListener('click', function () {
+    if (running) {
+      elapsed = Date.now() - startAt; running = false; clearInterval(tick); startBtn.textContent = 'Seguir';
+    } else {
+      startAt = Date.now() - elapsed; running = true; startBtn.textContent = 'Pausar';
+      tick = setInterval(function () { elapsed = Date.now() - startAt; draw(); }, 250);
+    }
+  });
+  resetBtn.addEventListener('click', function () {
+    running = false; clearInterval(tick); elapsed = 0; startBtn.textContent = 'Iniciar'; draw();
+  });
+  draw();
+
+  /* ---------- practice mode ---------- */
+  var practice = document.getElementById('practice'), slidesBox = document.getElementById('slides');
+  practice.addEventListener('change', function () { slidesBox.classList.toggle('practice', practice.checked); });
+
+  /* ---------- flashcards ---------- */
+  var words = [
+    ['churn', 'abandono de jugadores', 'cherrn'],
+    ['data set', 'conjunto de datos', 'DEI-ta set'],
+    ['machine learning', 'aprendizaje automático', 'ma-SHIN LER-ning'],
+    ['clustering', 'agrupamiento', 'CLAS-te-ring'],
+    ['pattern', 'patrón', 'PA-tern'],
+    ['warning sign', 'señal de alerta', 'UOR-ning sain'],
+    ['feasible', 'posible, factible', 'FI-si-bol'],
+    ['beta test', 'prueba piloto', 'BEI-ta test'],
+    ['launch', 'lanzar', 'lonch'],
+    ['reward', 'premiar', 'ri-UORD'],
+    ['collect', 'recolectar', 'co-LECT'],
+    ['notice', 'darse cuenta', 'NOU-tis']
+  ];
+  var cards = document.getElementById('cards');
+  words.forEach(function (w) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'flash';
+    b.setAttribute('aria-label', w[0] + ': toca para ver el significado');
+    b.innerHTML = '<span class="in"><span class="f">' + w[0] + '<small>TOCA PARA VER</small></span>' +
+      '<span class="b"><strong>' + w[1] + '</strong><em>' + w[2] + '</em></span></span>';
+    b.addEventListener('click', function () { b.classList.toggle('on'); });
+    cards.appendChild(b);
+  });
+
+  /* ---------- checklist (saved in this browser) ---------- */
+  [].forEach.call(document.querySelectorAll('#checklist input'), function (cb) {
+    var key = 'guia-' + cb.getAttribute('data-k');
+    if (store(true, key) === '1') cb.checked = true;
+    cb.addEventListener('change', function () { store(false, key, cb.checked ? '1' : '0'); });
+  });
+})();
+</script>
+</body>
+</html>
